@@ -33,6 +33,7 @@
 <section class="block wrap">
   <div class="block-head"><div><div class="eyebrow">Video Library</div><h2>Latest videos</h2></div><a class="btn ghost" href="videos.html">See all →</a></div>
   <div class="grid reels" id="homeVideos"></div>
+  <div id="homeHsc"></div>
 </section>
 
 <section class="block wrap">
@@ -47,7 +48,8 @@
 
 <script src="js/data.js"></script><script src="js/main.js"></script>
 <script>
-  document.getElementById("homeVideos").innerHTML = VIDEOS.filter(v=>v.shape==="reel").slice(0,5).map(videoCard).join("");
+  document.getElementById("homeVideos").innerHTML = VIDEOS.filter(v=>v.shape==="reel"&&v.channel!=="hsc").slice(0,5).map(videoCard).join("");
+  document.getElementById("homeHsc").innerHTML = hscBanner();
   document.getElementById("homePosts").innerHTML = ARTICLES.slice(0,4).map(postCard).join("");
   document.querySelectorAll("[data-socials]").forEach(el => el.innerHTML = socialRow());
   buildViewer(); reveal();

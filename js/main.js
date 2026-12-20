@@ -33,10 +33,17 @@ function chrome(){
 }
 
 function videoCard(v){
-  const href = v.url || SOCIAL.youtube;
+  const hsc = v.channel === "hsc";
+  const href = v.url || (hsc ? HSC_CHANNEL.youtube : SOCIAL.youtube);
   return `<a class="card ${v.shape} reveal" href="${href}" target="_blank" rel="noopener">
     <div class="thumb"><img src="${v.thumb}" alt="${esc(v.title)}" loading="lazy"><span class="badge">${esc(v.tag)}</span><div class="play"><i></i></div></div>
-    <div class="meta"><h3>${esc(v.title)}</h3><div class="sub">${esc(v.topic)} · Watch on YouTube</div></div></a>`;
+    <div class="meta"><h3>${esc(v.title)}</h3><div class="sub">${hsc ? esc(HSC_CHANNEL.name) : esc(v.topic)} · Watch on YouTube</div></div></a>`;
+}
+function hscBanner(){
+  const H = HSC_CHANNEL;
+  return `<div class="subch reveal"><img src="${H.logo}" alt="${esc(H.name)} logo">
+    <div><div class="eyebrow">Our sub-channel</div><h3>${esc(H.name)}</h3><p>HSC Physics 2nd Paper, topic by topic.</p></div>
+    <div class="socials"><a class="soc" href="${H.youtube}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">${ICONS.youtube}</a><a class="soc" href="${H.facebook}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">${ICONS.facebook}</a></div></div>`;
 }
 function postCard(a){
   return `<div class="card post reveal" role="button" tabindex="0" data-open="${a.id}">

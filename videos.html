@@ -32,10 +32,12 @@
   function draw(){
     const q = document.getElementById("q").value.trim().toLowerCase();
     const items = VIDEOS.filter(v => (f==="All"||v.topic===f) && (v.title+" "+v.tag+" "+v.topic).toLowerCase().includes(q));
-    const reels = items.filter(v=>v.shape==="reel"), wides = items.filter(v=>v.shape==="wide");
+    const hsc = items.filter(v=>v.channel==="hsc"), main = items.filter(v=>v.channel!=="hsc");
+    const reels = main.filter(v=>v.shape==="reel"), wides = main.filter(v=>v.shape==="wide");
     document.getElementById("out").innerHTML =
       (wides.length?`<div class="sec-title">Long videos</div><div class="grid wides">${wides.map(videoCard).join("")}</div>`:"") +
       (reels.length?`<div class="sec-title">Reels &amp; Shorts</div><div class="grid reels">${reels.map(videoCard).join("")}</div>`:"") +
+      (hsc.length?`${hscBanner()}<div class="grid reels">${hsc.map(videoCard).join("")}</div>`:"") +
       (items.length?"":'<p class="empty">No videos found.</p>');
     reveal();
   }

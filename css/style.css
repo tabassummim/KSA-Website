@@ -99,6 +99,14 @@ section.block{padding:56px 0}
 .sec-title::before{content:"";width:12px;height:12px;background:var(--teal)}
 .empty{color:var(--grey);padding:30px 0}
 
+/* sub-channel banner */
+.subch{display:flex;align-items:center;gap:20px;background:#fff;border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);margin:34px 0 18px;border-left:6px solid #1F7FD6;flex-wrap:wrap}
+.subch img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #E3EFFA}
+.subch h3{font-size:1.25rem}
+.subch p{color:var(--grey);font-size:.9rem}
+.subch .socials{margin-left:auto}
+.subch .eyebrow{color:#1F7FD6}
+
 /* page head */
 .page-head{position:relative;padding:56px 0 30px;overflow:hidden}
 .page-head h1{font-size:clamp(2rem,4.6vw,3rem);font-weight:900}

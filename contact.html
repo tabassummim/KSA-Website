@@ -17,6 +17,7 @@
 </div></section>
 <section class="wrap">
   <div class="contact-grid" id="cards"></div>
+  <div id="hsc"></div>
   <div class="msg-box" style="margin-top:40px" data-pixels="8">
     <div style="position:relative"><h2>Send us a message</h2><p>The fastest way to reach us is Facebook Messenger or an Instagram DM.</p></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;position:relative"><a class="btn" id="mess" target="_blank" rel="noopener">💬 Messenger</a><a class="btn" id="igdm" target="_blank" rel="noopener">✉ Instagram DM</a></div>
@@ -32,6 +33,7 @@
   };
   document.getElementById("cards").innerHTML = Object.entries(info).map(([k,[c,n,d,g]]) =>
     `<a class="ccard reveal" style="--c:${c}" href="${SOCIAL[k]}" target="_blank" rel="noopener">${ICONS[k]}<h3>${n}</h3><span class="go">${g}</span></a>`).join("");
+  document.getElementById("hsc").innerHTML = hscBanner();
   document.getElementById("mess").href = SOCIAL.messenger;
   document.getElementById("igdm").href = SOCIAL.instaDM;
   reveal();

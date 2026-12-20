@@ -12,6 +12,14 @@ const SOCIAL = {
   instaDM:   "https://ig.me/m/know_skill"
 };
 
+/* Sub-channel: HSC Physics Easy Explainer (videos with channel: "hsc") */
+const HSC_CHANNEL = {
+  name:     "HSC Physics Easy Explainer",
+  logo:     "assets/hsc-logo.jpg",
+  youtube:  "https://www.youtube.com/@easy_explain_fun",
+  facebook: "https://www.facebook.com/profile.php?id=61597671811314"
+};
+
 /* ---------------------------------------------------------------------
    VIDEOS
    To add a video: copy one { ... } block, put the thumbnail in
@@ -21,9 +29,9 @@ const SOCIAL = {
    topic: "HSC Physics" | "History" | "Scientists" | "Science"
    --------------------------------------------------------------------- */
 const VIDEOS = [
-  { title: "Magnets & the Magnetic Field, Explained Simply", topic: "HSC Physics", tag: "HSC 4.1", thumb: "assets/thumbs/hsc-4-1.jpg", shape: "reel", url: "" },
-  { title: "Oersted's Experiment, Explained Simply",         topic: "HSC Physics", tag: "HSC 4.2", thumb: "assets/thumbs/hsc-4-2.jpg", shape: "reel", url: "" },
-  { title: "Magnetic Field Lines and Flux",                  topic: "HSC Physics", tag: "HSC 4.3", thumb: "assets/thumbs/hsc-4-3.jpg", shape: "reel", url: "" },
+  { title: "Magnets & the Magnetic Field, Explained Simply", topic: "HSC Physics", channel: "hsc", tag: "HSC 4.1", thumb: "assets/thumbs/hsc-4-1.jpg", shape: "reel", url: "" },
+  { title: "Oersted's Experiment, Explained Simply",         topic: "HSC Physics", channel: "hsc", tag: "HSC 4.2", thumb: "assets/thumbs/hsc-4-2.jpg", shape: "reel", url: "" },
+  { title: "Magnetic Field Lines and Flux",                  topic: "HSC Physics", channel: "hsc", tag: "HSC 4.3", thumb: "assets/thumbs/hsc-4-3.jpg", shape: "reel", url: "" },
   { title: "They Tried to Kill a Nation's Mind: 14 December 1971", topic: "History", tag: "1971", thumb: "assets/thumbs/the-list-1971.jpg", shape: "reel", url: "" },
   { title: "The Hidden War of 1971: The Birangona Story",    topic: "History",     tag: "1971",    thumb: "assets/thumbs/birangona.jpg", shape: "wide", url: "" },
   { title: "He Fought WW2 for 29 Years After It Ended",      topic: "History",     tag: "Onoda",   thumb: "assets/thumbs/onoda.jpg", shape: "reel", url: "" },
