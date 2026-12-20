@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge & Skill Academy</title>
+<meta name="description" content="Knowledge & Skill Academy: science, history and HSC Physics explained simply, in Bangla and English. We talk about your growth.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<section class="hero" data-pixels="14"><div class="wrap">
+  <div>
+    <div class="eyebrow">Science · History · HSC Physics</div>
+    <h1>Knowledge &amp; <span>Skill</span> Academy</h1>
+    <p class="tag">We talk about your growth.</p>
+    <p class="lead">Short, clear videos and posts that explain science, history and HSC Physics simply, in Bangla and English. Watch, read, and learn something new every day.</p>
+    <div class="cta"><a class="btn" href="videos.html">▶ Watch videos</a><a class="btn ghost" href="articles.html">Read articles</a></div>
+    <div data-socials></div>
+  </div>
+  <img class="logo-big" src="assets/logo.jpg" alt="Knowledge & Skill logo">
+</div></section>
+
+<section class="wrap"><div class="pillars">
+  <div class="pillar reveal"><span>📚</span><b>Books</b></div>
+  <div class="pillar reveal"><span>🎓</span><b>Courses</b><small style="color:var(--grey)">coming soon</small></div>
+  <div class="pillar reveal"><span>⚙️</span><b>Skills</b></div>
+  <div class="pillar reveal"><span>🤖</span><b>AI</b></div>
+</div></section>
+
+<section class="block wrap">
+  <div class="block-head"><div><div class="eyebrow">Video Library</div><h2>Latest videos</h2></div><a class="btn ghost" href="videos.html">See all →</a></div>
+  <div class="grid reels" id="homeVideos"></div>
+</section>
+
+<section class="block wrap">
+  <div class="block-head"><div><div class="eyebrow">Articles</div><h2>Latest posts</h2></div><a class="btn ghost" href="articles.html">See all →</a></div>
+  <div class="grid posts" id="homePosts"></div>
+</section>
+
+<section class="wrap"><div class="msg-box" data-pixels="8">
+  <div style="position:relative"><h2>Follow the academy</h2><p>New videos and posts every week on Facebook, Instagram, YouTube and TikTok.</p></div>
+  <div data-socials style="position:relative"></div>
+</div></section>
+
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  document.getElementById("homeVideos").innerHTML = VIDEOS.filter(v=>v.shape==="reel").slice(0,5).map(videoCard).join("");
+  document.getElementById("homePosts").innerHTML = ARTICLES.slice(0,4).map(postCard).join("");
+  document.querySelectorAll("[data-socials]").forEach(el => el.innerHTML = socialRow());
+  buildViewer(); reveal();
+</script>
+</body>
+</html>

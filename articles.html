@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles · Knowledge & Skill Academy</title>
+<meta name="description" content="Knowledge & Skill Academy: science, history and HSC Physics explained simply, in Bangla and English. We talk about your growth.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="articles">
+<section class="page-head" data-pixels="10"><div class="wrap" style="position:relative">
+  <div class="eyebrow">Articles</div><h1>Posts &amp; carousels</h1>
+  <p class="lead">Stories of scientists, books and everyday skills. Tap a post to read it, then swipe through the slides.</p>
+</div></section>
+<section class="wrap">
+  <div class="tools"><input class="search" id="q" placeholder="Search posts…" aria-label="Search posts"><div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="grid posts" id="list"></div>
+</section>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  const filters = [["all","All"],["bn","বাংলা"],["en","English"]];
+  let f = "all";
+  const chips = document.getElementById("chips");
+  chips.innerHTML = filters.map(([k,l])=>`<button class="chip ${k==="all"?"on":""}" data-f="${k}">${l}</button>`).join("");
+  chips.onclick = e => { const b=e.target.closest("button"); if(!b) return; f=b.dataset.f; chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b)); draw(); };
+  document.getElementById("q").oninput = draw;
+  function draw(){
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    const items = ARTICLES.filter(a => (f==="all"||a.lang===f) && (a.title+" "+a.topic+" "+a.intro).toLowerCase().includes(q));
+    document.getElementById("list").innerHTML = items.length ? items.map(postCard).join("") : '<p class="empty">No posts found.</p>';
+    reveal();
+  }
+  buildViewer(); draw();
+  if (location.hash) openViewer(location.hash.slice(1));
+</script>
+</body>
+</html>

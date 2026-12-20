@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Knowledge & Skill Academy</title>
+<meta name="description" content="Knowledge & Skill Academy: science, history and HSC Physics explained simply, in Bangla and English. We talk about your growth.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<section class="page-head" data-pixels="10"><div class="wrap" style="position:relative">
+  <div class="eyebrow">Contact</div><h1>Let's connect</h1>
+  <p class="lead">Questions, topic ideas or collaborations: message us on any of our channels. We read every message.</p>
+</div></section>
+<section class="wrap">
+  <div class="contact-grid" id="cards"></div>
+  <div class="msg-box" style="margin-top:40px" data-pixels="8">
+    <div style="position:relative"><h2>Send us a message</h2><p>The fastest way to reach us is Facebook Messenger or an Instagram DM.</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;position:relative"><a class="btn" id="mess" target="_blank" rel="noopener">💬 Messenger</a><a class="btn" id="igdm" target="_blank" rel="noopener">✉ Instagram DM</a></div>
+  </div>
+</section>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  const info = {
+    facebook:["#1877F2","Facebook","Posts, carousels and updates. Follow the page.","Follow on Facebook →"],
+    instagram:["#E1306C","Instagram","@know_skill: daily science and history posts.","Follow on Instagram →"],
+    youtube:["#FF0033","YouTube","Full explainers, reels and HSC Physics videos.","Subscribe on YouTube →"],
+    tiktok:["#111111","TikTok","@know_skill: quick reels in under 2 minutes.","Follow on TikTok →"]
+  };
+  document.getElementById("cards").innerHTML = Object.entries(info).map(([k,[c,n,d,g]]) =>
+    `<a class="ccard reveal" style="--c:${c}" href="${SOCIAL[k]}" target="_blank" rel="noopener">${ICONS[k]}<h3>${n}</h3><span class="go">${g}</span></a>`).join("");
+  document.getElementById("mess").href = SOCIAL.messenger;
+  document.getElementById("igdm").href = SOCIAL.instaDM;
+  reveal();
+</script>
+</body>
+</html>

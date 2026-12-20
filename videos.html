@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Library · Knowledge & Skill Academy</title>
+<meta name="description" content="Knowledge & Skill Academy: science, history and HSC Physics explained simply, in Bangla and English. We talk about your growth.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="videos">
+<section class="page-head" data-pixels="10"><div class="wrap" style="position:relative">
+  <div class="eyebrow">Video Library</div><h1>Watch &amp; learn</h1>
+  <p class="lead">Every video in one place. Click a thumbnail to watch it on YouTube.</p>
+</div></section>
+<section class="wrap">
+  <div class="tools"><input class="search" id="q" placeholder="Search videos…" aria-label="Search videos"><div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div id="out"></div>
+  <p style="text-align:center;margin-top:40px"><a class="btn" href="" id="ytAll" target="_blank" rel="noopener">▶ Subscribe on YouTube</a></p>
+</section>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+  document.getElementById("ytAll").href = SOCIAL.youtube;
+  const topics = ["All", ...new Set(VIDEOS.map(v=>v.topic))];
+  let f = "All";
+  const chips = document.getElementById("chips");
+  chips.innerHTML = topics.map(t=>`<button class="chip ${t==="All"?"on":""}" data-f="${t}">${t}</button>`).join("");
+  chips.onclick = e => { const b=e.target.closest("button"); if(!b) return; f=b.dataset.f; chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b)); draw(); };
+  document.getElementById("q").oninput = draw;
+  function draw(){
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    const items = VIDEOS.filter(v => (f==="All"||v.topic===f) && (v.title+" "+v.tag+" "+v.topic).toLowerCase().includes(q));
+    const reels = items.filter(v=>v.shape==="reel"), wides = items.filter(v=>v.shape==="wide");
+    document.getElementById("out").innerHTML =
+      (wides.length?`<div class="sec-title">Long videos</div><div class="grid wides">${wides.map(videoCard).join("")}</div>`:"") +
+      (reels.length?`<div class="sec-title">Reels &amp; Shorts</div><div class="grid reels">${reels.map(videoCard).join("")}</div>`:"") +
+      (items.length?"":'<p class="empty">No videos found.</p>');
+    reveal();
+  }
+  draw();
+</script>
+</body>
+</html>
