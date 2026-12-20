@@ -9,7 +9,8 @@ const SOCIAL = {
   youtube:   "https://youtube.com/@ksa-y2z6h",
   tiktok:    "https://www.tiktok.com/@know_skill",
   messenger: "https://m.me/KnowledgeandSkillAcademy",
-  instaDM:   "https://ig.me/m/know_skill"
+  instaDM:   "https://ig.me/m/know_skill",
+  email:     "mimtabu2@gmail.com"
 };
 
 /* Sub-channel: HSC Physics Easy Explainer (videos with channel: "hsc") */

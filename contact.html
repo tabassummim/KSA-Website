@@ -29,10 +29,12 @@
     facebook:["#1877F2","Facebook","Posts, carousels and updates. Follow the page.","Follow on Facebook →"],
     instagram:["#E1306C","Instagram","@know_skill: daily science and history posts.","Follow on Instagram →"],
     youtube:["#FF0033","YouTube","Full explainers, reels and HSC Physics videos.","Subscribe on YouTube →"],
-    tiktok:["#111111","TikTok","@know_skill: quick reels in under 2 minutes.","Follow on TikTok →"]
+    tiktok:["#111111","TikTok","@know_skill: quick reels in under 2 minutes.","Follow on TikTok →"],
+    email:["#EA4335","Gmail",SOCIAL.email,"Send an email →"]
   };
-  document.getElementById("cards").innerHTML = Object.entries(info).map(([k,[c,n,d,g]]) =>
-    `<a class="ccard reveal" style="--c:${c}" href="${SOCIAL[k]}" target="_blank" rel="noopener">${ICONS[k]}<h3>${n}</h3><span class="go">${g}</span></a>`).join("");
+  document.getElementById("cards").innerHTML = Object.entries(info).map(([k,[c,n,d,g]]) => k==="email"
+    ? `<a class="ccard reveal" style="--c:${c}" href="mailto:${SOCIAL.email}">${ICONS.email}<h3>${n}</h3><p>${d}</p><span class="go">${g}</span></a>`
+    : `<a class="ccard reveal" style="--c:${c}" href="${SOCIAL[k]}" target="_blank" rel="noopener">${ICONS[k]}<h3>${n}</h3><span class="go">${g}</span></a>`).join("");
   document.getElementById("hsc").innerHTML = hscBanner();
   document.getElementById("mess").href = SOCIAL.messenger;
   document.getElementById("igdm").href = SOCIAL.instaDM;
